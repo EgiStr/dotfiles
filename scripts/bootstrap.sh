@@ -1,35 +1,39 @@
 #!/bin/bash
 
-# This script automates the setup process for the dotfiles.
+DOTFILES_DIR="$HOME/dotfiles"
 
 # Function to create symlinks
 create_symlink() {
     source_file="$1"
     target_file="$2"
 
-    if [ -e "$target_file" ]; then
-        echo "Warning: $target_file already exists. Skipping."
-    else
-        ln -s "$source_file" "$target_file"
-        echo "Created symlink: $target_file -> $source_file"
+    # Check if target exists
+    if [ -e "$target_file" ] || [ -L "$target_file" ]; then
+        echo "Backing up existing $target_file to $target_file.bak"
+        mv "$target_file" "${target_file}.bak"
     fi
+
+    ln -s "$source_file" "$target_file"
+    echo "Created symlink: $target_file -> $source_file"
 }
 
-# Create symlinks for shell configuration files
-create_symlink "$HOME/dotfiles/.bashrc" "$HOME/.bashrc"
-create_symlink "$HOME/dotfiles/.zshrc" "$HOME/.zshrc"
-create_symlink "$HOME/dotfiles/.tmux.conf" "$HOME/.tmux.conf"
+# Ensure .config exists
+mkdir -p "$HOME/.config"
 
-# Create configuration directory for Neovim
-mkdir -p "$HOME/.config/nvim"
-create_symlink "$HOME/dotfiles/.config/nvim/init.lua" "$HOME/.config/nvim/init.lua"
+# Shells and Git
+create_symlink "$DOTFILES_DIR/.bashrc" "$HOME/.bashrc"
+create_symlink "$DOTFILES_DIR/.zshrc" "$HOME/.zshrc"
+create_symlink "$DOTFILES_DIR/.gitconfig" "$HOME/.gitconfig"
+create_symlink "$DOTFILES_DIR/.tmux.conf" "$HOME/.tmux.conf"
 
-# Create configuration directory for Alacritty
-mkdir -p "$HOME/.config/alacritty"
-create_symlink "$HOME/dotfiles/.config/alacritty/alacritty.yml" "$HOME/.config/alacritty/alacritty.yml"
+# Config directories
+create_symlink "$DOTFILES_DIR/.config/alacritty" "$HOME/.config/alacritty"
+create_symlink "$DOTFILES_DIR/.config/neofetch" "$HOME/.config/neofetch"
+create_symlink "$DOTFILES_DIR/.config/btop" "$HOME/.config/btop"
+create_symlink "$DOTFILES_DIR/.config/picom" "$HOME/.config/picom"
+create_symlink "$DOTFILES_DIR/.config/nvim" "$HOME/.config/nvim"
 
-# Create configuration directory for Git
-mkdir -p "$HOME/.config/git"
-create_symlink "$HOME/dotfiles/.config/git/config" "$HOME/.config/git/config"
+# Single config files in .config
+create_symlink "$DOTFILES_DIR/.config/starship.toml" "$HOME/.config/starship.toml"
 
-echo "Dotfiles setup complete!"
+echo "Dotfiles setup complete! Please restart your shell."

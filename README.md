@@ -1,60 +1,52 @@
-# Dotfiles Documentation
+# My Linux Dotfiles
 
-This repository contains my personal dotfiles and configuration scripts for various applications and tools on Linux. The goal is to provide an easy way to reproduce my development environment on any Linux machine.
+This repository contains my personal Linux configuration files (dotfiles) for easy reproduction on new machines.
 
-## Contents
+## Included Configurations
 
-- **.config/**: Contains configuration files for various applications.
-  - **nvim/**: Configuration for Neovim.
-    - `init.lua`: Neovim configuration written in Lua.
-  - **alacritty/**: Configuration for Alacritty terminal emulator.
-    - `alacritty.yml`: Alacritty configuration file.
-  - **git/**: Git configuration settings.
-    - `config`: Git configuration file with user information and aliases.
+- **Shells**: Bash, Zsh
+- **Terminal**: Alacritty
+- **Editor**: Neovim
+- **System Tools**: Git, Tmux, Picom
+- **Monitoring**: Btop, Neofetch
+- **Prompt**: Starship
 
-- **scripts/**: Contains scripts for setting up the environment.
-  - `bootstrap.sh`: Script to automate the setup process for the dotfiles.
-  - `install.sh`: Script to install necessary packages and dependencies.
+## Installation
 
-- **.bashrc**: Configuration file for the Bash shell, including environment variables, aliases, and functions.
+### 1. Clone the Repository
 
-- **.zshrc**: Configuration file for the Zsh shell, tailored for Zsh users.
+Clone this repository to your home directory:
 
-- **.tmux.conf**: Configuration file for Tmux, setting up key bindings and other settings.
+```bash
+git clone https://github.com/EgiStr/dotfiles.git ~/dotfiles
+cd ~/dotfiles
+```
 
-## Installation Instructions
+### 2. Install Dependencies
 
-1. **Clone the Repository**:
-   ```bash
-   git clone https://github.com/yourusername/dotfiles.git
-   cd dotfiles
-   ```
+Run the installation script to install necessary packages (requires `sudo`):
 
-2. **Run the Installation Script**:
-   Execute the `install.sh` script to install necessary packages and dependencies.
-   ```bash
-   ./scripts/install.sh
-   ```
+```bash
+chmod +x scripts/install.sh
+./scripts/install.sh
+```
 
-3. **Run the Bootstrap Script**:
-   This script will create symlinks or copy configuration files to their appropriate locations.
-   ```bash
-   ./scripts/bootstrap.sh
-   ```
+### 3. Link Dotfiles
 
-4. **Reload Your Shell**:
-   After setting up, reload your shell configuration:
-   ```bash
-   source ~/.bashrc  # For Bash users
-   source ~/.zshrc   # For Zsh users
-   ```
+Run the bootstrap script to create symlinks from the repository to your home directory. Existing files will be backed up with a `.bak` extension.
 
-## Usage
+```bash
+chmod +x scripts/bootstrap.sh
+./scripts/bootstrap.sh
+```
 
-- Customize the configuration files as needed.
-- Use the provided scripts to easily set up your environment on a new machine.
-- Feel free to modify the dotfiles to suit your personal workflow.
+### 4. Post-Installation
 
-## License
+- Restart your shell or terminal to apply changes.
+- If you use Zsh, you might need to change your default shell: `chsh -s $(which zsh)`.
 
-This project is licensed under the MIT License. See the LICENSE file for more details.
+## Structure
+
+- `.config/`: Configuration directories for various tools.
+- `scripts/`: Helper scripts for installation and bootstrapping.
+- `.bashrc`, `.zshrc`, etc.: Shell configuration files.
