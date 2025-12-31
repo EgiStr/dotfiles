@@ -1,0 +1,7 @@
+[safe]
+	directory = /media/hdd3/Programming/EgiStr
+	directory = /media/hdd3/Programming/config/dotzsh
+	directory = /media/hdd3/Programming/config/dotfiles
+[user]
+	name = EgiStr
+	email = egicuco50@gmail.com
